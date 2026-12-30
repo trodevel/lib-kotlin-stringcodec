@@ -5,7 +5,7 @@
 ## Features
 
 - **Single-Line Integrity**: Encodes newlines (`\n`) as literal `\n` characters.
-- **Space Handling**: Encodes spaces (` `) as `+` and literal `+` characters as `++`.
+- **Space & Plus Handling**: Encodes spaces (` `) as `+` and literal `+` characters as `\+`.
 - **Escaping**: Encodes backslashes (`\`) as `\\`.
 - **Reversible**: `decode(encode(str)) == str` for all valid input strings.
 
@@ -14,7 +14,7 @@
 | Character | Encoded Output |
 | :--- | :--- |
 | Space (` `) | `+` |
-| Plus (`+`) | `++` |
+| Plus (`+`) | `\+` |
 | Backslash (`\`) | `\\` |
 | Newline (`\n`) | `\n` (literal backslash followed by 'n') |
 
@@ -26,7 +26,7 @@ import com.trodevel.stringcodec.StringCodec
 // Encoding
 val original = "Hello World+\nSecond Line"
 val encoded = StringCodec.encode(original)
-// Output: "Hello+World++\nSecond+Line"
+// Output: "Hello+World\+\nSecond+Line"
 
 // Decoding
 val decoded = StringCodec.decode(encoded)

@@ -3,11 +3,11 @@ plugins {
 }
 
 group = "com.trodevel.stringcodec"
-version = "1.0.0"
+version = "1.0.1"
 
 android {
     namespace = "com.trodevel.stringcodec"
-    compileSdk = 35
+    compileSdk = 37
 
     defaultConfig {
         minSdk = 24
@@ -34,10 +34,14 @@ android {
         getByName("main") {
             java.setSrcDirs(listOf("src/main/kotlin"))
         }
+        getByName("test") {
+            java.setSrcDirs(listOf("src/test/kotlin"))
+        }
     }
 }
 
 dependencies {
-    implementation("androidx.core:core-ktx:1.15.0")
-    implementation("androidx.appcompat:appcompat:1.7.0")
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.appcompat)
+    testImplementation(libs.junit)
 }

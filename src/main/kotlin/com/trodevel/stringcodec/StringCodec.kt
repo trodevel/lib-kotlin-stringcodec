@@ -7,7 +7,7 @@ object StringCodec {
             when (c) {
                 '\\' -> res.append("\\\\")
                 '\n' -> res.append("\\n")
-                '+' -> res.append("++")
+                '+' -> res.append("\\+")
                 ' ' -> res.append("+")
                 else -> res.append(c)
             }
@@ -19,7 +19,8 @@ object StringCodec {
         val res = StringBuilder()
         var i = 0
         while (i < s.length) {
-            if (s[i] == '\\') {
+            val c = s[i]
+            if (c == '\\') {
                 if (i + 1 < s.length) {
                     when (s[i + 1]) {
                         '\\' -> {
@@ -30,25 +31,24 @@ object StringCodec {
                             res.append('\n')
                             i += 2
                         }
+                        '+' -> {
+                            res.append('+')
+                            i += 2
+                        }
                         else -> {
-                            res.append(s[i])
+                            res.append(c)
                             i += 1
                         }
                     }
                 } else {
-                    res.append(s[i])
+                    res.append(c)
                     i += 1
                 }
-            } else if (s[i] == '+') {
-                if (i + 1 < s.length && s[i + 1] == '+') {
-                    res.append('+')
-                    i += 2
-                } else {
-                    res.append(' ')
-                    i += 1
-                }
+            } else if (c == '+') {
+                res.append(' ')
+                i += 1
             } else {
-                res.append(s[i])
+                res.append(c)
                 i += 1
             }
         }
